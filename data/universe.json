@@ -1,0 +1,807 @@
+{
+  "builtAt": "2026-12-11T19:08:11.081403+00:00",
+  "assets": [
+    {
+      "id": "nvidia",
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "image": "https://coin-images.coingecko.com/coins/images/102173743/large/nvidia-tokenized-bStocks-nvdab.png?1781196662",
+      "aggregatedPrice": 127.9,
+      "aggregatedVolume24h": 163149811,
+      "solanaTokens": [
+        {
+          "symbol": "nvdax",
+          "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+        },
+        {
+          "symbol": "nvdaon",
+          "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo"
+        },
+        {
+          "symbol": "nvda",
+          "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv"
+        },
+        {
+          "symbol": "nvda",
+          "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3"
+        }
+      ]
+    },
+    {
+      "id": "spacex",
+      "ticker": "SPCX",
+      "name": "SpaceX",
+      "image": "https://coin-images.coingecko.com/coins/images/102173888/large/bstocks_spacex.png?1781280362",
+      "aggregatedPrice": 141.79,
+      "aggregatedVolume24h": 80783039,
+      "solanaTokens": [
+        {
+          "symbol": "spcxx",
+          "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8"
+        },
+        {
+          "symbol": "spcxon",
+          "mint": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo"
+        },
+        {
+          "symbol": "spcx",
+          "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb"
+        },
+        {
+          "symbol": "spcx",
+          "mint": "CkZoZ5vu2uuayHzJgavBjARyEeGrTMWMmbbt867jAFrj"
+        }
+      ]
+    },
+    {
+      "id": "micron-technology",
+      "ticker": "MU",
+      "name": "Micron Technology",
+      "image": "https://coin-images.coingecko.com/coins/images/102173741/large/micron-technology-tokenized-bStocks-mub.png?1781196189",
+      "aggregatedPrice": 758.23,
+      "aggregatedVolume24h": 52313290,
+      "solanaTokens": [
+        {
+          "symbol": "muon",
+          "mint": "Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo"
+        },
+        {
+          "symbol": "mu",
+          "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1"
+        },
+        {
+          "symbol": "mux",
+          "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-class-a",
+      "ticker": "GOOGL",
+      "name": "Alphabet Class A",
+      "image": "https://coin-images.coingecko.com/coins/images/102174363/large/googlb-bstocks.png?1783451303",
+      "aggregatedPrice": 267.47,
+      "aggregatedVolume24h": 47585500,
+      "solanaTokens": [
+        {
+          "symbol": "googlx",
+          "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+        },
+        {
+          "symbol": "googlon",
+          "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo"
+        },
+        {
+          "symbol": "googl",
+          "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5"
+        },
+        {
+          "symbol": "googl",
+          "mint": "2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "ticker": "ANT",
+      "name": "Anthropic",
+      "image": "https://coin-images.coingecko.com/coins/images/102180104/large/ANTx.png?1793861573",
+      "aggregatedPrice": 118.86,
+      "aggregatedVolume24h": 43960123,
+      "solanaTokens": [
+        {
+          "symbol": "antx",
+          "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL"
+        },
+        {
+          "symbol": "anton",
+          "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo"
+        }
+      ]
+    },
+    {
+      "id": "sandisk",
+      "ticker": "SNDK",
+      "name": "SanDisk",
+      "image": "https://coin-images.coingecko.com/coins/images/102172849/large/sndkx.png?1776231942",
+      "aggregatedPrice": 85.97,
+      "aggregatedVolume24h": 42216844,
+      "solanaTokens": [
+        {
+          "symbol": "sndkx",
+          "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj"
+        },
+        {
+          "symbol": "sndkon",
+          "mint": "EJmUVvDqAdfH5zEohkdS4234bi3c6iunqEMobjmondo"
+        },
+        {
+          "symbol": "sndk",
+          "mint": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH"
+        }
+      ]
+    },
+    {
+      "id": "microstrategy",
+      "ticker": "MSTR",
+      "name": "Strategy",
+      "image": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
+      "aggregatedPrice": 61.31,
+      "aggregatedVolume24h": 33534101,
+      "solanaTokens": [
+        {
+          "symbol": "mstrx",
+          "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ"
+        },
+        {
+          "symbol": "mstron",
+          "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo"
+        },
+        {
+          "symbol": "mstr",
+          "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz"
+        }
+      ]
+    },
+    {
+      "id": "tesla",
+      "ticker": "TSLA",
+      "name": "Tesla",
+      "image": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+      "aggregatedPrice": 350.88,
+      "aggregatedVolume24h": 33337374,
+      "solanaTokens": [
+        {
+          "symbol": "tslax",
+          "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+        },
+        {
+          "symbol": "tslaon",
+          "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo"
+        },
+        {
+          "symbol": "tsla",
+          "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S"
+        },
+        {
+          "symbol": "tsla",
+          "mint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv"
+        }
+      ]
+    },
+    {
+      "id": "meta-platforms",
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "image": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
+      "aggregatedPrice": 682.19,
+      "aggregatedVolume24h": 29676700,
+      "solanaTokens": [
+        {
+          "symbol": "metax",
+          "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu"
+        },
+        {
+          "symbol": "metaon",
+          "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo"
+        },
+        {
+          "symbol": "meta",
+          "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd"
+        },
+        {
+          "symbol": "meta",
+          "mint": "3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1"
+        }
+      ]
+    },
+    {
+      "id": "circle-internet-group",
+      "ticker": "CRCL",
+      "name": "Circle Internet Group",
+      "image": "https://coin-images.coingecko.com/coins/images/102173742/large/circle-internet-group-tokenized-bStocks-crclb.png?1781196448",
+      "aggregatedPrice": 45.05,
+      "aggregatedVolume24h": 24046334,
+      "solanaTokens": [
+        {
+          "symbol": "crclx",
+          "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1"
+        },
+        {
+          "symbol": "crclon",
+          "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo"
+        },
+        {
+          "symbol": "crcl",
+          "mint": "8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h"
+        },
+        {
+          "symbol": "crcl",
+          "mint": "CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "image": "https://coin-images.coingecko.com/coins/images/55590/large/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png?1746809003",
+      "aggregatedPrice": 252.4,
+      "aggregatedVolume24h": 20216718,
+      "solanaTokens": [
+        {
+          "symbol": "amznx",
+          "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+        },
+        {
+          "symbol": "amznon",
+          "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo"
+        },
+        {
+          "symbol": "amzn",
+          "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B"
+        },
+        {
+          "symbol": "amzn",
+          "mint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "ticker": "AAPL",
+      "name": "Apple",
+      "image": "https://coin-images.coingecko.com/coins/images/55586/large/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png?1746807196",
+      "aggregatedPrice": 341.06,
+      "aggregatedVolume24h": 14222181,
+      "solanaTokens": [
+        {
+          "symbol": "aaplx",
+          "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp"
+        },
+        {
+          "symbol": "aaplon",
+          "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo"
+        },
+        {
+          "symbol": "aapl",
+          "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8"
+        },
+        {
+          "symbol": "aapl",
+          "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD"
+        }
+      ]
+    },
+    {
+      "id": "sk-hynix",
+      "ticker": "SKHY",
+      "name": "SK Hynix - ADR",
+      "image": "https://coin-images.coingecko.com/coins/images/102174549/large/skhynix.png?1784001947",
+      "aggregatedPrice": 128.83,
+      "aggregatedVolume24h": 13086333,
+      "solanaTokens": [
+        {
+          "symbol": "skhyx",
+          "mint": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU"
+        },
+        {
+          "symbol": "skhy",
+          "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3"
+        },
+        {
+          "symbol": "skhyon",
+          "mint": "Huyb2fyDDjSuDKCRWsN9ci2rmcgPo6NFiLbx9ZDondo"
+        }
+      ]
+    },
+    {
+      "id": "amd",
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "image": "https://coin-images.coingecko.com/coins/images/69642/large/Ticker_AMDx__Company_Name_AMD__size_200x200.png?1759233775",
+      "aggregatedPrice": 418.75,
+      "aggregatedVolume24h": 10575320,
+      "solanaTokens": [
+        {
+          "symbol": "amdx",
+          "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF"
+        },
+        {
+          "symbol": "amdon",
+          "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo"
+        },
+        {
+          "symbol": "amd",
+          "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES"
+        }
+      ]
+    },
+    {
+      "id": "coinbase",
+      "ticker": "COIN",
+      "name": "Coinbase",
+      "image": "https://coin-images.coingecko.com/coins/images/102174362/large/coinb-bstocks.png?1783450762",
+      "aggregatedPrice": 98.74,
+      "aggregatedVolume24h": 10320876,
+      "solanaTokens": [
+        {
+          "symbol": "coinx",
+          "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu"
+        },
+        {
+          "symbol": "coinon",
+          "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo"
+        },
+        {
+          "symbol": "coin",
+          "mint": "CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq"
+        }
+      ]
+    },
+    {
+      "id": "robinhood-markets",
+      "ticker": "HOOD",
+      "name": "Robinhood Markets",
+      "image": "https://coin-images.coingecko.com/coins/images/55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png?1746858880",
+      "aggregatedPrice": 67.41,
+      "aggregatedVolume24h": 9219284,
+      "solanaTokens": [
+        {
+          "symbol": "hoodx",
+          "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg"
+        },
+        {
+          "symbol": "hoodon",
+          "mint": "BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo"
+        },
+        {
+          "symbol": "hood",
+          "mint": "HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "image": "https://coin-images.coingecko.com/coins/images/55630/large/Ticker_MSFT__Company_Name_Microsoft_Inc.__size_200x200_2x.png?1746862508",
+      "aggregatedPrice": 440.63,
+      "aggregatedVolume24h": 6977863,
+      "solanaTokens": [
+        {
+          "symbol": "msftx",
+          "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+        },
+        {
+          "symbol": "msfton",
+          "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo"
+        },
+        {
+          "symbol": "msft",
+          "mint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ"
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "ticker": "INTC",
+      "name": "Intel",
+      "image": "https://coin-images.coingecko.com/coins/images/102176876/large/intcb.png?1788940550",
+      "aggregatedPrice": 55.0,
+      "aggregatedVolume24h": 6741822,
+      "solanaTokens": [
+        {
+          "symbol": "intcx",
+          "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM"
+        },
+        {
+          "symbol": "intcon",
+          "mint": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo"
+        },
+        {
+          "symbol": "intc",
+          "mint": "iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF"
+        }
+      ]
+    },
+    {
+      "id": "broadcom",
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "image": "https://coin-images.coingecko.com/coins/images/102174587/large/avgob-bstocks.png?1784149630",
+      "aggregatedPrice": 351.92,
+      "aggregatedVolume24h": 6315153,
+      "solanaTokens": [
+        {
+          "symbol": "avgox",
+          "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo"
+        },
+        {
+          "symbol": "avgoon",
+          "mint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo"
+        },
+        {
+          "symbol": "avgo",
+          "mint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD"
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "ticker": "ORCL",
+      "name": "Oracle",
+      "image": "https://coin-images.coingecko.com/coins/images/102174766/large/oracle.png?1784797651",
+      "aggregatedPrice": 98.47,
+      "aggregatedVolume24h": 5930464,
+      "solanaTokens": [
+        {
+          "symbol": "orclx",
+          "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+        },
+        {
+          "symbol": "orclon",
+          "mint": "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo"
+        }
+      ]
+    },
+    {
+      "id": "palantir-technologies",
+      "ticker": "PLTR",
+      "name": "Palantir Technologies",
+      "image": "https://coin-images.coingecko.com/coins/images/68594/large/pltron_160x160.png?1756129883",
+      "aggregatedPrice": 180.05,
+      "aggregatedVolume24h": 5899831,
+      "solanaTokens": [
+        {
+          "symbol": "pltron",
+          "mint": "HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo"
+        },
+        {
+          "symbol": "pltrx",
+          "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4"
+        },
+        {
+          "symbol": "pltr",
+          "mint": "hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi"
+        },
+        {
+          "symbol": "pltr",
+          "mint": "PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF"
+        }
+      ]
+    },
+    {
+      "id": "nebius-group",
+      "ticker": "NBIS",
+      "name": "Nebius Group",
+      "image": "https://coin-images.coingecko.com/coins/images/102174367/large/nbisb-bstocks.png?1783453205",
+      "aggregatedPrice": 85.44,
+      "aggregatedVolume24h": 5229504,
+      "solanaTokens": [
+        {
+          "symbol": "nbison",
+          "mint": "DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo"
+        },
+        {
+          "symbol": "nbis",
+          "mint": "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG"
+        },
+        {
+          "symbol": "nbisx",
+          "mint": "Xsii5eERa2sKFyTHQqdYxpxL5xoUSLVurzHeqBEMBho"
+        }
+      ]
+    },
+    {
+      "id": "take-two-interactive-software",
+      "ticker": "TTWO",
+      "name": "Take-Two Interactive Software",
+      "image": "https://coin-images.coingecko.com/coins/images/102175225/large/backpack_securities.png?1788858675",
+      "aggregatedPrice": 231.99,
+      "aggregatedVolume24h": 4127469,
+      "solanaTokens": [
+        {
+          "symbol": "ttwo",
+          "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo"
+        },
+        {
+          "symbol": "ttwox",
+          "mint": "XssvmC28hqLgtT5kf8R8eAv3mejy4XftJ6MXB8QywTa"
+        },
+        {
+          "symbol": "ttwoon",
+          "mint": "MM2WKTU2eNP2pwafKAhcPhWXjcPqrNtTodcND4Yondo"
+        }
+      ]
+    },
+    {
+      "id": "hims-hers-health",
+      "ticker": "HIMS",
+      "name": "Hims & Hers Health",
+      "image": "https://coin-images.coingecko.com/coins/images/68553/large/himson_160x160.png?1756105686",
+      "aggregatedPrice": 13.03,
+      "aggregatedVolume24h": 3453133,
+      "solanaTokens": [
+        {
+          "symbol": "himson",
+          "mint": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo"
+        },
+        {
+          "symbol": "hims",
+          "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx"
+        },
+        {
+          "symbol": "himsx",
+          "mint": "XsprHSJzwz3qmHcEf7j7WcUk6hMUL4sPLuAdWaSY1oh"
+        }
+      ]
+    },
+    {
+      "id": "gamestop",
+      "ticker": "GME",
+      "name": "GameStop",
+      "image": "https://coin-images.coingecko.com/coins/images/102175530/large/gamestop_bstock.png?1786614133",
+      "aggregatedPrice": 21.27,
+      "aggregatedVolume24h": 3371035,
+      "solanaTokens": [
+        {
+          "symbol": "gmex",
+          "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc"
+        },
+        {
+          "symbol": "gmeon",
+          "mint": "aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo"
+        }
+      ]
+    },
+    {
+      "id": "alibaba",
+      "ticker": "BABA",
+      "name": "Alibaba - ADR",
+      "image": "https://coin-images.coingecko.com/coins/images/102174588/large/babab-bstocks.png?1784149906",
+      "aggregatedPrice": 87.46,
+      "aggregatedVolume24h": 3202766,
+      "solanaTokens": [
+        {
+          "symbol": "babaon",
+          "mint": "1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo"
+        },
+        {
+          "symbol": "baba",
+          "mint": "BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp"
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "image": "https://coin-images.coingecko.com/coins/images/55632/large/Ticker_NFLX__Company_Name_Netflix_Inc.__size_200x200_2x.png?1746862692",
+      "aggregatedPrice": 61.83,
+      "aggregatedVolume24h": 3129009,
+      "solanaTokens": [
+        {
+          "symbol": "nflxx",
+          "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL"
+        },
+        {
+          "symbol": "nflxon",
+          "mint": "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo"
+        },
+        {
+          "symbol": "nflx",
+          "mint": "3i57nfnGeTccVgPfNG2PGAkdH7Mfs81mG2CwijtBTbcX"
+        }
+      ]
+    },
+    {
+      "id": "lumentum",
+      "ticker": "LITE",
+      "name": "Lumentum",
+      "image": "https://coin-images.coingecko.com/coins/images/102173751/large/liteon_160x160.png?1781494199",
+      "aggregatedPrice": 565.38,
+      "aggregatedVolume24h": 2837719,
+      "solanaTokens": [
+        {
+          "symbol": "liteon",
+          "mint": "YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo"
+        },
+        {
+          "symbol": "litex",
+          "mint": "XsexQ9qqNbDkLE6XwCN9ceVhLo8Lxc7UheVR6eBkKyo"
+        }
+      ]
+    },
+    {
+      "id": "axt",
+      "ticker": "AXTI",
+      "name": "AXT",
+      "image": "https://coin-images.coingecko.com/coins/images/102174759/large/axtbstock.png?1784795690",
+      "aggregatedPrice": 33.3,
+      "aggregatedVolume24h": 2728431,
+      "solanaTokens": [
+        {
+          "symbol": "axtion",
+          "mint": "Z1K14ngynqmrmfRSC2dRZGs1ghmnDKiiahjaM2condo"
+        },
+        {
+          "symbol": "axtix",
+          "mint": "XswiwGt897dzZU8eHoojgUu2ka34brmPGvWeVHcHho9"
+        }
+      ]
+    },
+    {
+      "id": "bitmine-immersion-technologies",
+      "ticker": "BMNR",
+      "name": "BitMine Immersion Technologies",
+      "image": "https://coin-images.coingecko.com/coins/images/102175305/large/BMNRB.png?1786083822",
+      "aggregatedPrice": 11.35,
+      "aggregatedVolume24h": 2434282,
+      "solanaTokens": [
+        {
+          "symbol": "bmnron",
+          "mint": "MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo"
+        },
+        {
+          "symbol": "bmnrx",
+          "mint": "XsrBCwaH8c46xiqXBChzobgufRKxQxAWUWbndgBNzFn"
+        }
+      ]
+    },
+    {
+      "id": "openai-pre-ipo",
+      "ticker": "OPENAI",
+      "name": "OpenAI (Pre-IPO)",
+      "image": "https://coin-images.coingecko.com/coins/images/102173503/large/preopaireal.png?1779848125",
+      "aggregatedPrice": 883.32,
+      "aggregatedVolume24h": 2321464,
+      "solanaTokens": [
+        {
+          "symbol": "preopai",
+          "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3"
+        },
+        {
+          "symbol": "openai",
+          "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF"
+        },
+        {
+          "symbol": "topenai",
+          "mint": "oPAiAikWTaFj9RYoRFD35ccfwhnMcB3ThgBZRHSkjTZ"
+        }
+      ]
+    },
+    {
+      "id": "bloom-energy",
+      "ticker": "BE",
+      "name": "Bloom Energy",
+      "image": "https://coin-images.coingecko.com/coins/images/102175187/large/BEB.png?1785457021",
+      "aggregatedPrice": 176.53,
+      "aggregatedVolume24h": 2280896,
+      "solanaTokens": [
+        {
+          "symbol": "beon",
+          "mint": "bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo"
+        },
+        {
+          "symbol": "bex",
+          "mint": "XsmGSEqT6VXpVis3aVBDxaNwPgHNXbkjkVUCncsLkNB"
+        }
+      ]
+    },
+    {
+      "id": "taiwan-semiconductor-manufacturing",
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing - ADR",
+      "image": "https://coin-images.coingecko.com/coins/images/68598/large/tsmon_160x160.png?1756129915",
+      "aggregatedPrice": 331.26,
+      "aggregatedVolume24h": 2197910,
+      "solanaTokens": [
+        {
+          "symbol": "tsmon",
+          "mint": "keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo"
+        },
+        {
+          "symbol": "tsmx",
+          "mint": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV"
+        }
+      ]
+    },
+    {
+      "id": "marvell-technology",
+      "ticker": "MRVL",
+      "name": "Marvell Technology",
+      "image": "https://coin-images.coingecko.com/coins/images/68560/large/mrvlon_160x160.png?1756105919",
+      "aggregatedPrice": 148.03,
+      "aggregatedVolume24h": 2094717,
+      "solanaTokens": [
+        {
+          "symbol": "mrvlon",
+          "mint": "FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo"
+        },
+        {
+          "symbol": "mrvlx",
+          "mint": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA"
+        },
+        {
+          "symbol": "mrvl",
+          "mint": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo"
+        }
+      ]
+    },
+    {
+      "id": "iren",
+      "ticker": "IREN",
+      "name": "IREN",
+      "image": "https://coin-images.coingecko.com/coins/images/102175302/large/irenb.png?1786082915",
+      "aggregatedPrice": 12.47,
+      "aggregatedVolume24h": 1864386,
+      "solanaTokens": [
+        {
+          "symbol": "irenon",
+          "mint": "13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo"
+        },
+        {
+          "symbol": "irenx",
+          "mint": "Xshh1dRsnxatP45yBfrzU9MrvrFCvxHQGTrWjgdA81E"
+        }
+      ]
+    },
+    {
+      "id": "coreweave",
+      "ticker": "CRWV",
+      "name": "CoreWeave",
+      "image": "https://coin-images.coingecko.com/coins/images/102174775/large/coreweave.png?1784798895",
+      "aggregatedPrice": 42.03,
+      "aggregatedVolume24h": 1585996,
+      "solanaTokens": [
+        {
+          "symbol": "crwvon",
+          "mint": "BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo"
+        },
+        {
+          "symbol": "crwvx",
+          "mint": "Xs3trfdPXSZuxBJsgau6HRfu8SdrCirkwHpPNgSpJz9"
+        }
+      ]
+    },
+    {
+      "id": "amc-entertainment",
+      "ticker": "AMC",
+      "name": "AMC Entertainment",
+      "image": "https://coin-images.coingecko.com/coins/images/102178974/large/amcb.jpg?1790818784",
+      "aggregatedPrice": 3.7,
+      "aggregatedVolume24h": 1518191,
+      "solanaTokens": [
+        {
+          "symbol": "amc",
+          "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc"
+        },
+        {
+          "symbol": "amcon",
+          "mint": "C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo"
+        }
+      ]
+    }
+  ]
+}
