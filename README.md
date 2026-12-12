@@ -9,6 +9,8 @@ every number so thin markets are visible, not hidden.
 Built for the CoinGecko × Superteam **Long Tail** hackathon (Trading &
 Financial Markets track), December 2026.
 
+**Live demo:** https://stonk-scout-solana.vercel.app
+
 ## The named user and the real job
 
 Stonk Scout is run by [@neqro_61](https://x.com/neqro_61), who publishes a
