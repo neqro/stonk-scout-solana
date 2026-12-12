@@ -3,9 +3,10 @@ import { readFile } from "node:fs/promises";
 import { createClient } from "./coingecko.js";
 import { fetchReference } from "./reference.js";
 import { evaluate } from "./premium.js";
+import { issuerLabel } from "./issuer.js";
 
-const CHUNK = 25;
 export const MIN_RESERVE_USD = 10_000;
+export const OUTLIER_THRESHOLD_PCT = 20;
 
 export function chunk(arr, size) {
   const out = [];
@@ -29,8 +30,14 @@ export function rowsFromPrices(universe, priceData, reference) {
       // as a real market with meaningful reserve behind the price; the rest
       // stay visible but never alert.
       const tradable = reserveUsd !== null && reserveUsd >= MIN_RESERVE_USD;
+      // |premium| beyond this is a multiplier/split mismatch between the
+      // token and the reference (e.g. SNDK at -87%), not a real discount.
+      // Outliers stay visible, flagged, and never alert.
+      const outlier = ev.premiumPct !== null && Math.abs(ev.premiumPct) > OUTLIER_THRESHOLD_PCT;
       rows.push({
         ticker: asset.ticker,
+        name: asset.name ?? null,
+        issuer: issuerLabel(token.symbol),
         token: token.symbol,
         mint: token.mint,
         price,
@@ -38,7 +45,8 @@ export function rowsFromPrices(universe, priceData, reference) {
         premiumPct: ev.premiumPct,
         referenceStale: ev.referenceStale,
         tradable,
-        alert: ev.alert && tradable,
+        outlier,
+        alert: ev.alert && tradable && !outlier,
         volume24h: Number(volumes[token.mint]) || null,
         reserveUsd,
       });
@@ -46,24 +54,16 @@ export function rowsFromPrices(universe, priceData, reference) {
   }
   return rows.sort((a, b) =>
     Number(b.tradable) - Number(a.tradable) ||
+    Number(a.outlier) - Number(b.outlier) ||
     Math.abs(b.premiumPct ?? 0) - Math.abs(a.premiumPct ?? 0));
 }
 
 async function main() {
+  const { getScanRows } = await import("./scan-data.js");
   const universe = JSON.parse(await readFile(new URL("../data/universe.json", import.meta.url), "utf8"));
   const cg = createClient();
   const reference = await fetchReference();
-  const mints = universe.assets.flatMap((a) => a.solanaTokens.map((t) => t.mint));
-
-  const merged = { data: { attributes: { token_prices: {}, h24_volume_usd: {}, total_reserve_in_usd: {} } } };
-  for (const part of chunk(mints, CHUNK)) {
-    const data = await cg.solanaTokenPrices(part);
-    for (const key of Object.keys(merged.data.attributes)) {
-      Object.assign(merged.data.attributes[key], data?.data?.attributes?.[key] ?? {});
-    }
-  }
-
-  const allRows = rowsFromPrices(universe, merged, reference);
+  const allRows = await getScanRows({ cg, universe, reference });
   const rows = allRows.filter((r) => r.tradable);
   console.log(`Tradable markets (reserve >= $${MIN_RESERVE_USD.toLocaleString()}): ${rows.length} of ${allRows.length} tokens`);
   console.log("ticker  token     price      ref        premium   reserve      vol24h");
@@ -74,7 +74,7 @@ async function main() {
       `${(r.referencePrice?.toFixed(2) ?? "n/a").padStart(9)} ${pct.padStart(9)} ` +
       `${(r.reserveUsd ? "$" + Math.round(r.reserveUsd).toLocaleString() : "n/a").padStart(11)} ` +
       `${(r.volume24h ? "$" + Math.round(r.volume24h).toLocaleString() : "n/a").padStart(11)}` +
-      `${r.alert ? "  ALERT" : ""}${r.referenceStale ? "  (ref stale)" : ""}`,
+      `${r.alert ? "  ALERT" : ""}${r.outlier ? "  (reference mismatch)" : ""}${r.referenceStale ? "  (ref stale)" : ""}`,
     );
   }
   console.log("\nData powered by CoinGecko. On-chain data powered by GeckoTerminal.");

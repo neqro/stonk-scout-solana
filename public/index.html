@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonk Scout — Solana tokenized-stock premium scanner</title>
+<meta name="description" content="Live premium/discount of tokenized stocks trading on Solana versus their underlying reference price.">
+<style>
+  :root{
+    --bg:#171310; --surface:#211a15; --surface2:#2a211a; --line:#3a2f26;
+    --text:#f2e9dd; --muted:#b3a28c; --accent:#e8a33d; --accent-ink:#241708;
+    --good:#8fce6e; --bad:#ef7d6b; --warn:#e8a33d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+  h1{margin:0;font-size:30px;letter-spacing:-.02em}
+  h1 .sol{color:var(--accent)}
+  .sub{color:var(--muted);max-width:640px;margin:6px 0 0}
+  .named{color:var(--muted);font-size:13px;margin-top:6px}
+  .meta{text-align:right;color:var(--muted);font-size:13px}
+  button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;
+    padding:8px 14px;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .card .v{font-size:24px;font-weight:700;margin-top:2px}
+  .card .d{color:var(--muted);font-size:13px}
+  .pos{color:var(--bad)} .neg{color:var(--good)}
+  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:760px}
+  th,td{padding:10px 12px;text-align:right;white-space:nowrap}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+    border-bottom:1px solid var(--line)}
+  td{border-bottom:1px solid #2c231b}
+  th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:var(--surface2)}
+  .ticker{font-weight:700}
+  .name{color:var(--muted);font-size:12px;display:block}
+  .badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;
+    border:1px solid var(--line);color:var(--muted);vertical-align:1px}
+  .badge.issuer{color:var(--accent);border-color:#5a4126;background:#2c2013}
+  .badge.alert{color:#1d0f08;background:var(--warn);border-color:var(--warn)}
+  .badge.muted{color:var(--muted)}
+  .trade{font-weight:600;text-decoration:none}
+  .toggle{margin:14px 2px;color:var(--muted);font-size:13px}
+  .toggle button{background:none;color:var(--accent);padding:0;font-size:13px}
+  .state{padding:40px 16px;text-align:center;color:var(--muted)}
+  .state.error{color:var(--bad)}
+  #detail{margin-top:18px;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:18px;display:none}
+  #detail.open{display:block}
+  #detail h2{margin:0 0 4px;font-size:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+  .grid .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .grid .v{font-size:18px;font-weight:700}
+  .mint{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);
+    word-break:break-all}
+  .mint button{background:var(--surface2);color:var(--text);border:1px solid var(--line);
+    padding:2px 8px;font-size:12px;margin-left:8px}
+  svg{width:100%;height:auto;display:block}
+  footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:640px){h1{font-size:24px}.meta{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Stonk Scout <span class="sol">— Solana</span></h1>
+      <p class="sub">Tokenized stocks on Solana, priced against the underlying stock's
+        reference (NAV) value. Positive premium means you overpay versus fair value;
+        negative means the token trades at a discount. Liquidity sits next to every
+        number, so thin markets are visible, not hidden.</p>
+      <p class="named">The daily scan run by <a href="https://x.com/neqro_61">@neqro_61</a> —
+        built for the CoinGecko × Superteam Long Tail hackathon.</p>
+    </div>
+    <div class="meta">
+      <div id="updated">Loading…</div>
+      <div style="margin-top:8px"><button id="refresh">Refresh</button></div>
+    </div>
+  </header>
+
+  <section class="summary" id="summary" aria-label="Summary"></section>
+
+  <div class="tablewrap">
+    <table aria-label="Tokenized stock premiums on Solana">
+      <thead><tr>
+        <th>Stock</th><th>Token</th><th>Price</th><th>Reference</th>
+        <th>Premium</th><th>Reserve</th><th>24h volume</th><th></th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="state">Scanning Solana pools…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="toggle" id="toggle"></p>
+
+  <section id="detail" aria-label="Token detail"></section>
+
+  <footer>
+    <p>Data powered by <a href="https://www.coingecko.com/en/api">CoinGecko</a>.
+       On-chain data powered by GeckoTerminal. Reference (NAV) prices via the
+       Coinbase Tokenized Stocks API.</p>
+    <p>Not financial advice. The reference feed follows US market hours and may be
+       stale outside them, while Solana tokens trade 24/7 — premiums can drift
+       while the underlying market is closed.</p>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => n == null || !Number.isFinite(n) ? "n/a"
+  : "$" + n.toLocaleString("en-US", { maximumFractionDigits: n < 10 ? 4 : 2, minimumFractionDigits: 2 });
+const compact = (n) => n == null || !Number.isFinite(n) ? "n/a"
+  : "$" + Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+const pct = (n) => n == null ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+const jupiter = (mint) => "https://jup.ag/swap/USDC-" + encodeURIComponent(mint);
+
+let allRows = [];
+let showThin = false;
+
+function premiumCell(r) {
+  if (r.premiumPct == null) return '<span class="badge muted">no reference</span>';
+  if (r.outlier) return `<span class="badge muted">reference mismatch</span>`;
+  const cls = r.premiumPct >= 0 ? "pos" : "neg";
+  const alert = r.alert ? ' <span class="badge alert">alert</span>' : "";
+  const stale = r.referenceStale ? ' <span class="badge muted">ref stale</span>' : "";
+  return `<span class="${cls}"><strong>${pct(r.premiumPct)}</strong></span>${alert}${stale}`;
+}
+
+function rowHtml(r, i) {
+  return `<tr data-i="${i}" tabindex="0">
+    <td><span class="ticker">${esc(r.ticker)}</span><span class="name">${esc(r.name ?? "")}</span></td>
+    <td>${esc(r.token)} <span class="badge issuer">${esc(r.issuer)}</span></td>
+    <td>${money(r.price)}</td>
+    <td>${r.referencePrice == null ? "n/a" : money(r.referencePrice)}</td>
+    <td>${premiumCell(r)}</td>
+    <td>${compact(r.reserveUsd)}</td>
+    <td>${compact(r.volume24h)}</td>
+    <td><a class="trade" href="${jupiter(r.mint)}" target="_blank" rel="noopener"
+      onclick="event.stopPropagation()">Trade ↗</a></td>
+  </tr>`;
+}
+
+function render() {
+  const tradable = allRows.filter((r) => r.tradable);
+  const thin = allRows.filter((r) => !r.tradable);
+  const real = tradable.filter((r) => r.premiumPct != null && !r.outlier);
+  const alerts = tradable.filter((r) => r.alert);
+  const hi = real.length ? real.reduce((a, b) => (b.premiumPct > a.premiumPct ? b : a)) : null;
+  const lo = real.length ? real.reduce((a, b) => (b.premiumPct < a.premiumPct ? b : a)) : null;
+  $("summary").innerHTML = [
+    ["Tradable markets", tradable.length, "reserve ≥ $10k"],
+    ["Alerts", alerts.length, "|premium| ≥ 1%, fresh reference"],
+    ["Highest premium", hi ? pct(hi.premiumPct) : "n/a", hi ? `${hi.ticker} · ${hi.token}` : ""],
+    ["Deepest discount", lo ? pct(lo.premiumPct) : "n/a", lo ? `${lo.ticker} · ${lo.token}` : ""],
+  ].map(([k, v, d]) =>
+    `<div class="card"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`
+  ).join("");
+
+  const visible = showThin ? allRows : tradable;
+  $("rows").innerHTML = visible.length
+    ? visible.map((r) => rowHtml(r, allRows.indexOf(r))).join("")
+    : '<tr><td colspan="8" class="state">No tradable markets right now.</td></tr>';
+  $("toggle").innerHTML = thin.length
+    ? `${thin.length} thin/dust markets hidden (reserve &lt; $10k). ` +
+      `<button id="toggleBtn">${showThin ? "Hide them" : "Show them"}</button>`
+    : "";
+  const btn = $("toggleBtn");
+  if (btn) btn.onclick = () => { showThin = !showThin; render(); };
+  document.querySelectorAll("#rows tr[data-i]").forEach((tr) => {
+    const open = () => openDetail(allRows[Number(tr.dataset.i)]);
+    tr.onclick = open;
+    tr.onkeydown = (e) => { if (e.key === "Enter") open(); };
+  });
+}
+
+function chartSvg(points, nav) {
+  if (!points.length) return '<p class="state">No price history for this pool yet.</p>';
+  const W = 720, H = 240, P = 44;
+  const closes = points.map((p) => p.close);
+  let min = Math.min(...closes), max = Math.max(...closes);
+  if (nav) { min = Math.min(min, nav); max = Math.max(max, nav); }
+  const pad = (max - min || max * 0.01 || 1) * 0.08;
+  min -= pad; max += pad;
+  const x = (i) => P + (i / Math.max(1, points.length - 1)) * (W - P - 10);
+  const y = (v) => 12 + (1 - (v - min) / (max - min)) * (H - 44);
+  const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.close).toFixed(1)}`).join(" ");
+  const navLine = nav
+    ? `<line x1="${P}" x2="${W - 10}" y1="${y(nav)}" y2="${y(nav)}" stroke="#e8a33d" stroke-dasharray="5 4"/>
+       <text x="${W - 12}" y="${y(nav) - 6}" fill="#e8a33d" font-size="11" text-anchor="end">latest NAV ${money(nav)}</text>`
+    : "";
+  const fmtT = (t) => new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly price history, 7 days">
+    <text x="2" y="${y(max - pad) + 4}" fill="#b3a28c" font-size="11">${money(max - pad)}</text>
+    <text x="2" y="${y(min + pad) + 4}" fill="#b3a28c" font-size="11">${money(min + pad)}</text>
+    ${navLine}
+    <path d="${line}" fill="none" stroke="#f2e9dd" stroke-width="1.8"/>
+    <text x="${P}" y="${H - 6}" fill="#b3a28c" font-size="11">${fmtT(points[0].t)}</text>
+    <text x="${W - 10}" y="${H - 6}" fill="#b3a28c" font-size="11" text-anchor="end">${fmtT(points[points.length - 1].t)}</text>
+  </svg>
+  <p class="named">Hourly closes from the deepest Solana pool (7 days). The dashed line is the
+  latest reference NAV — reference history is not published upstream, so read the gap as
+  "premium versus latest NAV", especially outside US market hours.</p>`;
+}
+
+async function openDetail(r) {
+  const el = $("detail");
+  el.className = "open";
+  el.innerHTML = `
+    <h2>${esc(r.ticker)} <span class="badge issuer">${esc(r.token)} · ${esc(r.issuer)}</span></h2>
+    <div class="named">${esc(r.name ?? "")}</div>
+    <div class="grid">
+      <div><div class="k">Solana price</div><div class="v">${money(r.price)}</div></div>
+      <div><div class="k">Reference (NAV)</div><div class="v">${r.referencePrice == null ? "n/a" : money(r.referencePrice)}</div></div>
+      <div><div class="k">Premium</div><div class="v">${premiumCell(r)}</div></div>
+      <div><div class="k">Reserve</div><div class="v">${compact(r.reserveUsd)}</div></div>
+      <div><div class="k">24h volume</div><div class="v">${compact(r.volume24h)}</div></div>
+    </div>
+    <p class="mint">Mint ${esc(r.mint.slice(0, 6))}…${esc(r.mint.slice(-6))}
+      <button id="copyMint">Copy mint</button>
+      <a class="trade" href="${jupiter(r.mint)}" target="_blank" rel="noopener">Trade on Jupiter ↗</a></p>
+    <div id="chart"><p class="state">Loading 7-day price history…</p></div>`;
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("copyMint").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(r.mint); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = r.mint; }
+  };
+  try {
+    const q = new URLSearchParams({ mint: r.mint });
+    if (r.referencePrice) q.set("nav", r.referencePrice);
+    const res = await fetch("/api/history?" + q);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+    $("chart").innerHTML = chartSvg(data.points ?? [], data.nav ?? r.referencePrice) +
+      (data.venue ? `<p class="named">Pool venue: ${esc(data.venue)}</p>` : "");
+  } catch (err) {
+    $("chart").innerHTML = `<p class="state error">Price history unavailable: ${esc(err.message)}</p>`;
+  }
+}
+
+async function load() {
+  $("refresh").disabled = true;
+  try {
+    const res = await fetch("/api/scan");
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+    allRows = data.rows ?? [];
+    $("updated").textContent = "Updated " +
+      new Date(data.generatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    render();
+  } catch (err) {
+    $("updated").textContent = "Scan failed";
+    $("rows").innerHTML =
+      `<tr><td colspan="8" class="state error">Could not load the scan: ${esc(err.message)}<br>
+       Check the server configuration and try Refresh.</td></tr>`;
+  } finally {
+    $("refresh").disabled = false;
+  }
+}
+$("refresh").onclick = load;
+load();
+</script>
+</body>
+</html>

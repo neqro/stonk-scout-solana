@@ -1,1 +1,16 @@
-{"description":"Premium/discount scanner for tokenized stocks trading on Solana, powered by CoinGecko RWA + onchain data.","engines":{"node":">=20"},"name":"stonk-scout-solana","private":true,"scripts":{"build-universe":"node src/build-universe.js","scan":"node src/scan.js","test":"node --test"},"type":"module","version":"0.1.0"}
+{
+  "description": "Premium/discount scanner for tokenized stocks trading on Solana, powered by CoinGecko RWA + onchain data.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "stonk-scout-solana",
+  "private": true,
+  "scripts": {
+    "build-universe": "node src/build-universe.js",
+    "scan": "node src/scan.js",
+    "test": "node --test",
+    "dev": "node src/dev-server.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

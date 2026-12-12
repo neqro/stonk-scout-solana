@@ -63,6 +63,32 @@ npm test
 
 Node >= 20, zero dependencies.
 
+## Web UI
+
+Single-file frontend (`public/index.html`, no build step, no external assets)
+backed by two serverless endpoints:
+
+- `GET /api/scan` — the full premium scan as JSON (60s edge cache).
+- `GET /api/history?mint=<mint>&nav=<nav>` — 7 days of hourly closes from the
+  token's deepest Solana pool (CoinGecko onchain OHLCV), for the detail chart
+  with the latest NAV as a dashed reference line.
+
+The table shows tradable markets only (pool reserve >= $10k); thin/dust
+markets hide behind a toggle. Rows flag alerts (|premium| >= 1% on a fresh
+reference), missing references, stale references, and reference mismatches
+(|premium| > 20%, a multiplier/split disagreement that never alerts). Each
+row links to Jupiter for trading.
+
+Run locally:
+
+```bash
+COINGECKO_API_KEY=... npm run dev   # http://localhost:3000
+```
+
+Deploy on Vercel: import the repo, set `COINGECKO_API_KEY` in the project's
+environment variables, deploy. `public/` is served statically and `api/`
+becomes serverless functions; the key never reaches the browser.
+
 ## What was built during the hackathon
 
 This repository was created during the Long Tail build window (from
